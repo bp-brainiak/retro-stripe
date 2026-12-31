@@ -2,27 +2,28 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Toobar is a Windows launcher: a Mac OS 9 style Control Strip stuck to a screen edge, holding programs and
+Retro-Stripe is a Windows launcher: a Mac OS 9 style Control Strip stuck to a screen edge, holding programs and
 groups; groups open as Windows 3.11 Program Manager windows (the default theme; others can be chosen). UI text is
 Spanish and English; code and comments are English.
 
 ## Commands
 
 ```sh
-cargo build --release          # target/release/toobar.exe (MSVC toolchain only, see build.rs)
+cargo build --release          # target/release/retro-stripe.exe (MSVC toolchain only, see build.rs)
 cargo test                     # all tests
 cargo test reorder_within      # one test, by name substring
 cargo clippy --all-targets
 make installer                 # MSI and portable zip in dist/ (needs WiX); `make` lists all targets
 ```
 
-Only one instance runs at a time, on `%APPDATA%\toobar\config.json`. Set `TOOBAR_CONFIG=<path>` to use another
+Only one instance runs at a time, on `%APPDATA%\retro-stripe\config.json`. Set `RETRO_STRIPE_CONFIG=<path>` to use another
 file; that also skips the single-instance check, so use it for development. A running exe blocks relinking.
 Panics are written to `panic.log` beside the config, since there is no console.
 
 The installer (`packaging/windows`) is a per-user MSI; the version comes from `Cargo.toml`. Never change the
-GUIDs in `toobar.wxs`: upgrades depend on them. GitHub Actions (`windows.yml`) builds it on every
-push and test-installs it; pushing a tag `vX.Y.Z` equal to the `Cargo.toml` version publishes a release. `assets/toobar.ico` is drawn by `icon.ps1`.
+GUIDs in `retro-stripe.wxs`: upgrades depend on them. Version 0.1.0 was called Toobar;
+the installer and `main.rs` take over its files. GitHub Actions (`windows.yml`) builds it on every
+push and test-installs it; pushing a tag `vX.Y.Z` equal to the `Cargo.toml` version publishes a release. `assets/retro-stripe.ico` is drawn by `icon.ps1`.
 
 ## Architecture
 
@@ -39,7 +40,7 @@ Raw Win32 through `windows-sys`, painted with GDI; there is no GUI framework.
   symbols and text.
 - `lang.rs` picks the UI language. Write every UI text with both versions: `tr("es", "en")`, or `tf!` to format.
 - `startup.rs` is the "start with Windows" registry entry (HKCU `Run`), shared with the installer; also reachable
-  as `toobar.exe --register-startup` / `--unregister-startup`.
+  as `retro-stripe.exe --register-startup` / `--unregister-startup`.
 - `win.rs` wraps shell calls, icons, file pickers and menus. `draw.rs` is the double-buffered canvas.
 
 Rules that are easy to break:

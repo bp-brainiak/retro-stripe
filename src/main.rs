@@ -42,11 +42,20 @@ fn load(path: &Path) -> Result<Config, String> {
         let copy = bad.display();
         let text = tf!(
             "La configuración estaba dañada ({e}).\nSe guardó una copia en {copy} y se empieza de nuevo.",
-            "The settings were damaged ({e}).\nA copy was kept in {copy} and Toobar starts afresh."
+            "The settings were damaged ({e}).\nA copy was kept in {copy} and Retro-Stripe starts afresh."
         );
         win::message(null_mut(), &text, MB_ICONWARNING);
         Ok(Config::starter())
     })
+}
+
+/// Version 0.1.0 was called Toobar. Copies its configuration, unless there is a new one already.
+fn adopt_old_config(old: &Path, new: &Path) {
+    if !new.exists()
+        && let Ok(json) = std::fs::read_to_string(old)
+    {
+        let _ = model::save(new, &json); // On failure this is just a first run.
+    }
 }
 
 fn main() {
@@ -60,16 +69,19 @@ fn main() {
     if let Some(on) = on {
         std::process::exit(startup::set(on).is_err() as i32);
     }
-    let custom = std::env::var_os("TOOBAR_CONFIG").map(PathBuf::from);
+    let custom = std::env::var_os("RETRO_STRIPE_CONFIG").map(PathBuf::from);
     if custom.is_none() {
         // Two instances would overwrite each other's file. The handle lives until exit.
-        unsafe { CreateMutexW(null(), 0, win::wide("Local\\ToobarSingleInstance").as_ptr()) };
+        unsafe { CreateMutexW(null(), 0, win::wide("Local\\RetroStripeSingleInstance").as_ptr()) };
         if unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
             return;
         }
     }
     let path = custom.unwrap_or_else(|| {
-        PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("toobar/config.json")
+        let appdata = PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default());
+        let path = appdata.join("retro-stripe/config.json");
+        adopt_old_config(&appdata.join("toobar/config.json"), &path);
+        path
     });
     // There is no console, so leave a trace of a crash next to the configuration.
     let log = path.with_file_name("panic.log");
@@ -97,5 +109,26 @@ fn main() {
             TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn old_config_is_copied_once_and_kept() {
+        let dir = std::env::temp_dir().join(format!("retro-stripe-test-{}", std::process::id()));
+        let (old, new) = (dir.join("toobar/config.json"), dir.join("retro-stripe/config.json"));
+        adopt_old_config(&old, &new);
+        assert!(!new.exists());
+        model::save(&old, "first").unwrap();
+        adopt_old_config(&old, &new);
+        assert_eq!(std::fs::read_to_string(&new).unwrap(), "first");
+        model::save(&old, "second").unwrap();
+        adopt_old_config(&old, &new);
+        assert_eq!(std::fs::read_to_string(&new).unwrap(), "first");
+        assert!(old.exists());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

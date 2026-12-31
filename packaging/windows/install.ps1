@@ -2,12 +2,12 @@
 .SYNOPSIS
   Installs, or with -Uninstall removes, the newest MSI in dist/.
 .PARAMETER Autostart
-  1 also starts Toobar with Windows.
+  1 also starts Retro-Stripe with Windows.
 #>
 param([switch] $Uninstall, [string] $Autostart = '')
 $ErrorActionPreference = 'Stop'
 $Dist = Join-Path $PSScriptRoot '..\..\dist'
-$Msi = Get-ChildItem $Dist -Filter 'toobar-*.msi' -ErrorAction SilentlyContinue |
+$Msi = Get-ChildItem $Dist -Filter 'retro-stripe-*.msi' -ErrorAction SilentlyContinue |
   Sort-Object LastWriteTime | Select-Object -Last 1
 if (-not $Msi) { throw 'No MSI in dist/. Run: make installer' }
 

@@ -1,6 +1,6 @@
 //! Starting with the user's session, through the `Run` key of HKEY_CURRENT_USER.
 //!
-//! The installer writes the same value when asked to (`toobar.wxs`), so keep both in step.
+//! The installer writes the same value when asked to (`retro-stripe.wxs`), so keep both in step.
 
 use crate::win::{from_wide, wide};
 use std::ptr::null_mut;
@@ -11,7 +11,7 @@ const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 /// Where Task Manager and Settings note the entries the user switched off there.
 const APPROVED: &str =
     r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-const NAME: &str = "Toobar";
+const NAME: &str = "Retro-Stripe";
 
 fn command() -> String {
     let exe = std::env::current_exe().unwrap_or_default();

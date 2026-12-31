@@ -16,7 +16,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::*;
 use windows_sys::Win32::UI::Shell::DragAcceptFiles;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
-const CLASS: &str = "ToobarStrip";
+const CLASS: &str = "RetroStripeStrip";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Mode {
@@ -77,7 +77,7 @@ pub fn create() {
     unsafe {
         let hwnd = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-            wide(CLASS).as_ptr(), wide("Toobar").as_ptr(), WS_POPUP,
+            wide(CLASS).as_ptr(), wide("Retro-Stripe").as_ptr(), WS_POPUP,
             0, 0, 1, 1, null_mut(), null_mut(), win::instance(), null(),
         );
         DragAcceptFiles(hwnd, 1);

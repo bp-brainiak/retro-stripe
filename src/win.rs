@@ -294,21 +294,21 @@ pub fn pick_icon(owner: HWND, start: &IconRef) -> Option<IconRef> {
 
 pub fn message(owner: HWND, text: &str, style: MESSAGEBOX_STYLE) -> MESSAGEBOX_RESULT {
     let style = style | MB_SETFOREGROUND | MB_TOPMOST;
-    unsafe { MessageBoxW(owner, wide(text).as_ptr(), wide("Toobar").as_ptr(), style) }
+    unsafe { MessageBoxW(owner, wide(text).as_ptr(), wide("Retro-Stripe").as_ptr(), style) }
 }
 
 /// About box, with the program's own icon.
 pub fn about(owner: HWND) {
     let version = env!("CARGO_PKG_VERSION");
     let text = wide(&tf!(
-        "Toobar {version}\n\
+        "Retro-Stripe {version}\n\
          Barra lanzadora de programas para Windows\n\n\
          (c) 2026 Ulises Ruz Puga\n\n\
          Licencia: GNU General Public License, versión 3 (GPL v3).\n\
          Este programa es software libre: puede redistribuirlo y modificarlo según los términos \
          de esa licencia. Se ofrece SIN NINGUNA GARANTÍA.\n\n\
          https://www.gnu.org/licenses/gpl-3.0.html",
-        "Toobar {version}\n\
+        "Retro-Stripe {version}\n\
          Program launcher bar for Windows\n\n\
          (c) 2026 Ulises Ruz Puga\n\n\
          License: GNU General Public License, version 3 (GPL v3).\n\
@@ -316,7 +316,7 @@ pub fn about(owner: HWND) {
          that license. It comes with ABSOLUTELY NO WARRANTY.\n\n\
          https://www.gnu.org/licenses/gpl-3.0.html"
     ));
-    let title = wide(tr("Acerca de Toobar", "About Toobar"));
+    let title = wide(tr("Acerca de Retro-Stripe", "About Retro-Stripe"));
     unsafe {
         MessageBoxIndirectW(&MSGBOXPARAMSW {
             cbSize: size_of::<MSGBOXPARAMSW>() as u32,

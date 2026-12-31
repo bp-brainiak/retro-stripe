@@ -8,7 +8,7 @@
 
 # Cargo.lock is committed on purpose: this is a program, and releases build with --locked.
 
-# Toobar's own files, when run with TOOBAR_CONFIG inside the project
+# Retro-Stripe's own files, when run with RETRO_STRIPE_CONFIG inside the project
 /config.json
 /dev-config.json
 *.json.tmp

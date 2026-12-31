@@ -5,16 +5,16 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=Cargo.toml");
     println!("cargo:rerun-if-changed=app.manifest");
-    println!("cargo:rerun-if-changed=assets/toobar.ico");
+    println!("cargo:rerun-if-changed=assets/retro-stripe.ico");
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
     println!("cargo:rustc-link-arg-bins=/MANIFESTINPUT:{dir}\\app.manifest");
     winresource::WindowsResource::new()
-        .set_icon("assets/toobar.ico")
-        .set("ProductName", "Toobar")
-        .set("FileDescription", "Toobar")
+        .set_icon("assets/retro-stripe.ico")
+        .set("ProductName", "Retro-Stripe")
+        .set("FileDescription", "Retro-Stripe")
         .set("CompanyName", "Ulises Ruz Puga")
         .set("LegalCopyright", "(c) 2026 Ulises Ruz Puga. GPL-3.0.")
-        .set("OriginalFilename", "toobar.exe")
+        .set("OriginalFilename", "retro-stripe.exe")
         .compile()
         .expect("the Windows SDK resource compiler (rc.exe) embeds the icon");
 }

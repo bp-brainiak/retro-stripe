@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Retro-Stripe MSI (WiX Toolset v5 or later). Built by package.ps1.
+
+  Per-user install, so no administrator rights: program in %LOCALAPPDATA%\Programs\Retro-Stripe and a
+  Start Menu shortcut. AUTOSTART=1 on the msiexec command line also starts it with Windows; later
+  upgrades keep that choice.
+  The program's own options can change it too, so uninstalling asks the program to clear it. The configuration in %APPDATA%\retro-stripe is never touched.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Retro-Stripe"
+      Manufacturer="Ulises Ruz Puga"
+      Version="$(var.Version)"
+      UpgradeCode="FA7E0429-FA0C-4ECC-847E-45A700C65564"
+      Scope="perUser"
+      Compressed="yes"
+      Language="3082"
+      Codepage="1252">
+    <SummaryInformation Description="Barra lanzadora de programas" Manufacturer="Ulises Ruz Puga" Codepage="1252" />
+    <!-- Rebuilding without raising the version still replaces what is installed. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="Ya está instalada una versión más reciente de Retro-Stripe." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="RetroStripe.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="RetroStripe.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Property Id="AUTOSTART" Secure="yes">
+      <RegistrySearch Id="PreviousAutostart" Root="HKCU" Type="raw"
+          Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Retro-Stripe" />
+    </Property>
+
+    <!-- Version 0.1.0 was called Toobar. The shared UpgradeCode replaces it; these carry its
+         "start with Windows" entry over to the new name. -->
+    <Property Id="TOOBARAUTOSTART" Secure="yes">
+      <RegistrySearch Id="ToobarAutostart" Root="HKCU" Type="raw"
+          Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Toobar" />
+    </Property>
+
+    <CustomAction Id="UnregisterStartup" FileRef="RetroStripeExe" ExeCommand="--unregister-startup"
+        Execute="deferred" Return="ignore" />
+    <InstallExecuteSequence>
+      <Custom Action="UnregisterStartup" Before="RemoveFiles"
+          Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Retro-Stripe" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Retro-Stripe" Level="1">
+      <Component Id="App" Directory="INSTALLFOLDER" Guid="D448BD82-4BD5-4C97-9F64-DD8E2372C91C">
+        <File Id="RetroStripeExe" Source="$(var.BinDir)\retro-stripe.exe" />
+        <File Id="License" Name="LICENSE.txt" Source="$(var.LicensePath)" />
+        <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Retro-Stripe"
+            Description="Barra lanzadora de programas" Target="[#RetroStripeExe]"
+            WorkingDirectory="INSTALLFOLDER" Icon="RetroStripe.ico" />
+        <!-- Per-user components need a registry key path and explicit folder removal. -->
+        <RegistryValue Root="HKCU" Key="Software\Retro-Stripe" Name="Installed" Type="integer" Value="1"
+            KeyPath="yes" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Toobar" />
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+      <Component Id="Autostart" Directory="INSTALLFOLDER" Guid="C844378E-7C09-4C8F-A308-306A99DAEDD3"
+          Condition="(AUTOSTART AND AUTOSTART &lt;&gt; &quot;0&quot;) OR TOOBARAUTOSTART">
+        <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Retro-Stripe"
+            Type="string" Value="&quot;[INSTALLFOLDER]retro-stripe.exe&quot;" KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+  </Package>
+</Wix>

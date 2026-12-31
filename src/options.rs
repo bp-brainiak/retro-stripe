@@ -15,7 +15,7 @@ use windows_sys::Win32::UI::HiDpi::GetDpiForWindow;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
-const PREVIEW_CLASS: &str = "ToobarPreview";
+const PREVIEW_CLASS: &str = "RetroStripePreview";
 const SMALL: i32 = 100;
 const PREVIEW: i32 = 101;
 const DARK: i32 = 102;
@@ -125,7 +125,7 @@ fn label(dlg: HWND) {
     set(IDCANCEL, tr("Cancelar", "Cancel"));
     let chosen = Language::ALL.iter().position(|&l| l == current().language).unwrap_or(0);
     unsafe {
-        SetWindowTextW(dlg, wide(tr("Opciones de Toobar", "Toobar options")).as_ptr());
+        SetWindowTextW(dlg, wide(tr("Opciones de Retro-Stripe", "Retro-Stripe options")).as_ptr());
         let list = GetDlgItem(dlg, LANGUAGE);
         SendMessageW(list, CB_RESETCONTENT, 0, 0);
         for l in Language::ALL {

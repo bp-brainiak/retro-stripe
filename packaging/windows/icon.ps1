@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Draws assets/toobar.ico: a little program group window. Run it only to change the icon.
+  Draws assets/retro-stripe.ico: a little program group window. Run it only to change the icon.
 #>
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing.Common
-$Out = Join-Path $PSScriptRoot '..\..\assets\toobar.ico'
+$Out = Join-Path $PSScriptRoot '..\..\assets\retro-stripe.ico'
 $Images = foreach ($n in 16, 20, 24, 32, 48, 64, 256) {
   $bmp = [Drawing.Bitmap]::new($n, $n)
   $g = [Drawing.Graphics]::FromImage($bmp)

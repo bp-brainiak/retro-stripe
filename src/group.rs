@@ -17,7 +17,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::*;
 use windows_sys::Win32::UI::Shell::DragAcceptFiles;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
-const CLASS: &str = "ToobarGroup";
+const CLASS: &str = "RetroStripeGroup";
 
 #[derive(Clone, Copy)]
 struct Press {

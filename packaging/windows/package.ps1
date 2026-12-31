@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Builds and packages Toobar for 64-bit Windows.
+  Builds and packages Retro-Stripe for 64-bit Windows.
 
 .DESCRIPTION
   Produces, in dist/:
-    toobar-<version>-windows-x64.msi            per-user installer
-    toobar-<version>-windows-x64-portable.zip   toobar.exe and its license
+    retro-stripe-<version>-windows-x64.msi            per-user installer
+    retro-stripe-<version>-windows-x64-portable.zip   retro-stripe.exe and its license
 
   The C runtime is linked statically, so no Visual C++ redistributable is needed. The files are
   not signed. Needs Rust (MSVC), the Windows SDK (rc.exe) and WiX v5 or later (`wix`).
@@ -45,17 +45,17 @@ if (-not $SkipBuild) {
   }
 }
 
-$Name = "toobar-$Version-windows-x64"
+$Name = "retro-stripe-$Version-windows-x64"
 $Msi = Join-Path $Dist "$Name.msi"
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'toobar.wxs') -arch x64 -pdbtype none `
-    -d "Version=$MsiVersion" -d "BinDir=$Bin" -d "IconPath=$(Join-Path $Root 'assets\toobar.ico')" `
+  wix build (Join-Path $PSScriptRoot 'retro-stripe.wxs') -arch x64 -pdbtype none `
+    -d "Version=$MsiVersion" -d "BinDir=$Bin" -d "IconPath=$(Join-Path $Root 'assets\retro-stripe.ico')" `
     -d "LicensePath=$(Join-Path $Root 'LICENSE')" -o $Msi
 }
 # ICE61: same-version upgrades are wanted. ICE91: so is a per-user-only install.
 Invoke-Native 'wix msi validate' { wix msi validate -sice ICE61 -sice ICE91 $Msi }
 
 $Zip = Join-Path $Dist "$Name-portable.zip"
-Compress-Archive -Path (Join-Path $Bin 'toobar.exe'), (Join-Path $Root 'LICENSE') -DestinationPath $Zip -Force
+Compress-Archive -Path (Join-Path $Bin 'retro-stripe.exe'), (Join-Path $Root 'LICENSE') -DestinationPath $Zip -Force
 
 Get-Item $Msi, $Zip | Format-Table Name, Length

@@ -9,7 +9,7 @@ AUTOSTART ?=
 .PHONY: help build run test lint check installer install uninstall clean
 
 help:
-	@echo "make build       compila target/release/toobar.exe"
+	@echo "make build       compila target/release/retro-stripe.exe"
 	@echo "make run         ejecuta con una configuracion de desarrollo (target/dev-config.json)"
 	@echo "make test        pruebas"
 	@echo "make lint        clippy, los avisos son errores"
@@ -22,7 +22,7 @@ help:
 build:
 	cargo build --release
 
-run: export TOOBAR_CONFIG := target/dev-config.json
+run: export RETRO_STRIPE_CONFIG := target/dev-config.json
 run:
 	cargo run
 

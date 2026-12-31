@@ -1,6 +1,6 @@
 [package]
-name = "toobar"
-version = "0.1.0"
+name = "retro-stripe"
+version = "0.2.0"
 edition = "2024"
 authors = ["Ulises Ruz Puga"]
 license = "GPL-3.0-only"

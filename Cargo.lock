@@ -33,6 +33,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "retro-stripe"
+version = "0.2.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "windows-sys",
+ "winresource",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -84,16 +94,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
-]
-
-[[package]]
-name = "toobar"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "windows-sys",
- "winresource",
 ]
 
 [[package]]
