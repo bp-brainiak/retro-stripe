@@ -1,3 +1,46 @@
-/target
-/dist
-/.idea
+# Build output
+/target/
+/dist/
+*.pdb
+*.wixobj
+*.wixpdb
+**/*.rs.bk
+
+# Cargo.lock is committed on purpose: this is a program, and releases build with --locked.
+
+# Toobar's own files, when run with TOOBAR_CONFIG inside the project
+/config.json
+/dev-config.json
+*.json.tmp
+*.json.bad
+panic.log
+
+# Editors and tools
+/.idea/
+*.iml
+/.vs/
+/.vscode/
+*.swp
+*~
+/.claude/settings.local.json
+/CLAUDE.local.md
+
+# Secrets: signing certificates and environment files
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Windows, macOS
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
