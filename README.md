@@ -33,6 +33,9 @@ Requiere Windows 10 u 11 de 64 bits. Hay dos formas de instalarlo:
 
 Los archivos no están firmados, así que Windows puede mostrar un aviso de SmartScreen.
 
+Para desinstalarlo, usa Configuración de Windows → Aplicaciones → Retro-Stripe. Si usas la versión portable, desactiva
+antes **Iniciar con Windows** en las opciones, si lo activaste, y borra el archivo.
+
 ### Uso
 
 | Acción | Resultado |
@@ -61,6 +64,15 @@ make                    # lista los demás objetivos
 
 GitHub Actions compila y prueba cada cambio. Al subir un tag `vX.Y.Z` que coincida con la versión de `Cargo.toml`,
 publica una Release.
+
+### Política de firma de código (Code signing policy)
+
+Firma de código gratuita proporcionada por [SignPath.io](https://about.signpath.io), con certificado de
+[SignPath Foundation](https://signpath.org). La solicitud está en preparación y las versiones actuales aún no están
+firmadas. Los responsables y la privacidad se detallan en la [política completa](CODE_SIGNING_POLICY.md#español).
+
+Este programa no transfiere ninguna información a otros sistemas en red, salvo que lo solicite expresamente el usuario o
+la persona que lo instala o lo utiliza.
 
 ### Licencia
 
@@ -96,6 +108,9 @@ Requires 64-bit Windows 10 or 11. There are two ways to install it:
 
 The files are not signed, so Windows may show a SmartScreen warning.
 
+To uninstall it, use Windows Settings → Apps → Retro-Stripe. With the portable version, first turn off **Start with
+Windows** in the options, if you turned it on, and delete the file.
+
 ### Usage
 
 | Action | Result |
@@ -124,6 +139,15 @@ make                    # lists the other targets
 
 GitHub Actions builds and tests every change. Pushing a tag `vX.Y.Z` that matches the version in `Cargo.toml`
 publishes a Release.
+
+### Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). The application is in preparation, and current releases are not signed yet.
+Team roles and privacy are described in the [full policy](CODE_SIGNING_POLICY.md).
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or
+the person installing or operating it.
 
 ### License
 
